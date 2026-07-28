@@ -1,0 +1,715 @@
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:linear-gradient(
+        135deg,
+        #FFF9FD,
+        #F7EDFF,
+        #E8D9FF,
+        #D9C5FF
+    );
+
+    width:100%;
+
+    height:100vh;
+
+    overflow:hidden;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    position:relative;
+
+}
+
+
+/* ===========================
+BACKGROUND GLOW
+=========================== */
+
+#backgroundGlow{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(circle at top left,
+    rgba(255,255,255,.7),
+    transparent 35%),
+
+    radial-gradient(circle at bottom right,
+    rgba(220,190,255,.45),
+    transparent 40%);
+
+    filter:blur(20px);
+
+}
+
+
+
+/* ===========================
+INTRO
+=========================== */
+
+#intro{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    animation:introHide 3s forwards;
+
+    z-index:20;
+
+}
+
+#intro h2{
+
+    color:#8363B8;
+
+    font-weight:300;
+
+    letter-spacing:2px;
+
+    opacity:0;
+
+    animation:introText 2.2s forwards;
+
+}
+
+@keyframes introText{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes introHide{
+
+    0%,70%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        visibility:hidden;
+
+    }
+
+}
+
+
+
+/* ===========================
+CARD
+=========================== */
+
+#card{
+
+    opacity:0;
+
+    animation:showCard 1s forwards;
+
+    animation-delay:2.8s;
+
+    z-index:30;
+
+}
+
+@keyframes showCard{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(50px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+.glass{
+
+    width:460px;
+
+    padding:45px;
+
+    text-align:center;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.25);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.4);
+
+    box-shadow:
+
+    0 20px 50px rgba(150,120,255,.18);
+
+}
+
+
+
+.glass h3{
+
+    color:#A97BFF;
+
+    font-size:20px;
+
+    font-weight:400;
+
+    letter-spacing:1px;
+
+}
+
+
+
+.glass h1{
+
+    margin-top:15px;
+
+    font-family:'Dancing Script',cursive;
+
+    font-size:70px;
+
+    color:white;
+
+    text-shadow:
+
+    0 0 15px rgba(255,255,255,.9),
+
+    0 0 35px #D9B8FF;
+
+}
+
+
+
+.glass p{
+
+    margin-top:22px;
+
+    line-height:1.9;
+
+    color:#735D95;
+
+    font-size:17px;
+
+}
+
+
+
+/* ===========================
+BUTTON
+=========================== */
+
+#openBtn{
+
+    margin-top:35px;
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    padding:15px 34px;
+
+    border-radius:50px;
+
+    color:white;
+
+    font-size:17px;
+
+    background:linear-gradient(
+
+    90deg,
+
+    #F5A8D7,
+
+    #C89BFF
+
+    );
+
+    transition:.35s;
+
+    box-shadow:
+
+    0 15px 30px rgba(200,155,255,.35);
+
+}
+
+
+
+#openBtn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+
+    0 20px 40px rgba(200,155,255,.45);
+
+}
+
+/*==============================
+CELEBRATION
+==============================*/
+
+#celebration{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:1s;
+
+    z-index:50;
+
+}
+
+#celebration.show{
+
+    opacity:1;
+
+    pointer-events:auto;
+
+}
+
+
+/*==============================
+BIG NAME
+==============================*/
+
+#bigName{
+
+    font-family:'Dancing Script',cursive;
+
+    font-size:110px;
+
+    color:white;
+
+    position:relative;
+
+    overflow:hidden;
+
+    text-shadow:
+
+    0 0 10px #fff,
+
+    0 0 30px #f4b7ff,
+
+    0 0 55px #d6a5ff;
+
+}
+
+
+
+/*==============================
+SHINE EFFECT
+==============================*/
+
+#bigName::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-120%;
+
+    width:40%;
+
+    height:100%;
+
+    background:linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        rgba(255,255,255,.9),
+
+        transparent
+
+    );
+
+}
+
+#bigName.shine::after{
+
+    animation:shine 1.4s ease;
+
+}
+
+@keyframes shine{
+
+    from{
+
+        left:-120%;
+
+    }
+
+    to{
+
+        left:140%;
+
+    }
+
+}
+
+
+
+/*==============================
+MESSAGE
+==============================*/
+
+#message{
+
+    margin-top:35px;
+
+    width:80%;
+
+    max-width:700px;
+
+    text-align:center;
+
+    color:#6f5f90;
+
+    line-height:2;
+
+    font-size:22px;
+
+    opacity:0;
+
+    transition:1s;
+
+}
+
+#message.show{
+
+    opacity:1;
+
+}
+
+
+
+/*==============================
+TROPHY
+==============================*/
+
+#trophy{
+
+    font-size:85px;
+
+    margin-top:35px;
+
+    opacity:0;
+
+    transform:scale(.5);
+
+    transition:.8s;
+
+}
+
+#trophy.show{
+
+    opacity:1;
+
+    transform:scale(1);
+
+}
+
+
+
+/*==============================
+GOLD GLOW
+==============================*/
+
+#goldGlow{
+
+    position:absolute;
+
+    inset:0;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    background:
+
+    radial-gradient(
+
+        circle,
+
+        rgba(255,228,150,.45),
+
+        transparent 70%
+
+    );
+
+}
+
+#goldGlow.active{
+
+    animation:goldFlash 1.2s;
+
+}
+
+@keyframes goldFlash{
+
+    0%{
+
+        opacity:0;
+
+    }
+
+    50%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        opacity:0;
+
+    }
+
+}
+
+
+
+/*==============================
+SPARKLES
+==============================*/
+
+.spark{
+
+    position:absolute;
+
+    color:white;
+
+    opacity:.18;
+
+    animation:sparkMove 8s linear infinite;
+
+}
+
+@keyframes sparkMove{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-12px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+/*==============================
+SHOOTING STAR
+==============================*/
+
+#shootingStar{
+
+    position:absolute;
+
+    width:180px;
+
+    height:2px;
+
+    background:
+
+    linear-gradient(
+
+        90deg,
+
+        white,
+
+        transparent
+
+    );
+
+    top:12%;
+
+    left:-250px;
+
+    opacity:0;
+
+}
+
+#shootingStar.run{
+
+    animation:shoot 2s ease forwards;
+
+}
+
+@keyframes shoot{
+
+    0%{
+
+        left:-250px;
+
+        opacity:0;
+
+    }
+
+    15%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        left:120%;
+
+        top:28%;
+
+        opacity:0;
+
+    }
+
+}
+
+
+
+/*==============================
+FOOTER
+==============================*/
+
+footer{
+
+    position:absolute;
+
+    bottom:25px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    color:#7d6e99;
+
+    font-size:14px;
+
+    opacity:.45;
+
+}
+
+
+
+/*==============================
+RESPONSIVE
+==============================*/
+
+@media(max-width:768px){
+
+.glass{
+
+width:92%;
+
+padding:35px;
+
+}
+
+.glass h1{
+
+font-size:56px;
+
+}
+
+#bigName{
+
+font-size:70px;
+
+}
+
+#message{
+
+font-size:18px;
+
+padding:0 20px;
+
+}
+
+}

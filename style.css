@@ -554,9 +554,9 @@ SPARKLES
 
     position:absolute;
 
-    color:white;
+    color:rgb(228, 201, 224);
 
-    opacity:.18;
+    opacity: 0.5;;
 
     animation:sparkMove 8s linear infinite;
 

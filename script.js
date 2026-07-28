@@ -154,6 +154,8 @@ const lines = [
 
 "Keep shining,",
 
+"keep goinnnnnnnnng,",
+
 "Hanoon ♡"
 
 ];
